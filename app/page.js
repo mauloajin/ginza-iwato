@@ -1,6 +1,6 @@
 const store = {
-  name: "日本料理 銀座岩戸｜海鮮定食ランチ&和食居酒屋ディナー",
-  shortName: "銀座 岩戸",
+  name: "日本料理 銀座岩戸",
+  shortName: "日本料理 銀座岩戸",
   romanized: "Ginza Iwato",
   address: "東京都中央区銀座1-5-1",
   phone: "03-3564-3835",
@@ -39,7 +39,7 @@ export default function Home() {
   const restaurantJsonLd = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    name: store.name,
+    name: "日本料理 銀座岩戸",
     alternateName: [store.shortName, store.romanized, "銀座岩戸", "岩戸"],
     description: "銀座一丁目の日本料理店。昼は元祖マグロ胡麻だれ重などの海鮮定食、夜は刺身や季節の魚料理と日本酒を提供。",
     url: "https://ginza-iwato.vercel.app/",
@@ -67,7 +67,7 @@ export default function Home() {
       <div className="heroInner" id="top">
         <p className="kicker">GINZA 1-CHOME · JAPANESE SEAFOOD</p>
         <div className="seal">銀座一丁目<br />昼と夜の日本料理</div>
-        <h1><span>日本料理</span>銀座岩戸</h1>
+        <h1 className="google-store-title">{"日本料理 銀座岩戸"}</h1>
         <p className="roman">GINZA IWATO</p>
         <p className="lead">昼は元祖マグロ胡麻だれ重をはじめとする海鮮定食。夜は刺身や季節の魚料理に、日本酒と焼酎を合わせる銀座一丁目の日本料理店です。</p>
         <div className="actions"><a className="primary" href={store.reserve}>ディナー予約・詳細</a><a className="ghost" href="tel:0335643835">電話で問い合わせ</a></div>
@@ -83,7 +83,7 @@ export default function Home() {
       <section className="dark" id="menu"><p className="sectionNo">02 / FOOD & DRINK</p><h2>魚を味わう、<br />岩戸のひと皿。</h2><p className="sectionIntro">昼は胡麻だれ重と豚汁。夜は魚料理と一献。<br />それぞれの時間に合わせて、お楽しみください。</p><div className="gallery"><figure><img src="/images/lunch.jpg" alt="銀座岩戸のまぐろ胡麻だれ重と豚汁の海鮮ランチ" width="640" height="470" loading="lazy" /><figcaption>元祖マグロ胡麻だれ重と豚汁</figcaption></figure><figure><img src="/images/sardine.jpg" alt="日本料理 銀座岩戸のイワシ薄造り" width="640" height="640" loading="lazy" /><figcaption>イワシの薄造り</figcaption></figure></div><div className="menuList">{menu.map(([name, note], i) => <article key={name}><span>0{i + 1}</span><div><h3>{name}</h3><p>{note}</p></div></article>)}</div><p className="notice">仕入れや季節により内容・価格が変わります。最新情報は店舗へご確認ください。</p></section>
       <section className="spaceSection" id="space"><div><p className="sectionNo">SPACE / 店内</p><h2>銀座の時間を、<br />ゆっくりと。</h2><p>木のカウンターとテーブル席を備えた店内。お食事にも、お酒と料理を楽しむひとときにも。</p><p>全34席。店内は全席禁煙です。完全個室はありません。貸切のご利用は店舗へご相談ください。</p></div><figure><img src="/images/interior.jpg" alt="銀座岩戸の木のカウンターとテーブル席" width="640" height="427" loading="lazy" /><figcaption>カウンターとテーブル席のある店内</figcaption></figure></section>
       <section className="reservationSection" id="reservation"><p className="sectionNo">RESERVATION</p><h2>夜のお席のご案内</h2><p>ディナーのご予約は食べログ、またはお電話にて承ります。<br />ランチタイムの予約は受け付けていません。</p><div className="actions"><a className="primary" href={store.reserve}>ディナー予約・詳細</a><a className="ghost" href="tel:0335643835">03-3564-3835</a></div></section>
-      <section id="info"><p className="sectionNo">03 / INFORMATION</p><h2>店舗基本情報</h2><dl className="info">
+      <section id="info"><p className="sectionNo">03 / INFORMATION</p><h2>店舗基本情報</h2><dl className="info"><div className="google-store-name-row"><dt>店名</dt><dd>{"日本料理 銀座岩戸"}</dd></div>
         <div><dt>正式店名</dt><dd>{store.name}<small>{store.romanized}</small></dd></div><div><dt>業態</dt><dd>海鮮・日本料理・居酒屋</dd></div><div><dt>住所</dt><dd>{store.address}</dd></div><div><dt>電話番号</dt><dd><a href="tel:0335643835">{store.phone}</a></dd></div>
         <div><dt>営業時間</dt><dd><p><b>月〜金</b>11:00〜14:30（L.O. 14:00）<br />17:00〜23:00（料理 L.O. 21:45／ドリンク L.O. 22:15）</p><p><b>土</b>11:00〜14:30（L.O. 14:00）<br />17:00〜21:00（料理 L.O. 19:45／ドリンク L.O. 20:15）</p></dd></div>
         <div><dt>定休日</dt><dd>日曜日・祝日</dd></div><div><dt>予約</dt><dd>ディナー予約可。ランチタイムは予約不可。</dd></div><div><dt>席</dt><dd>34席（カウンター、テーブル、座敷、掘りごたつ）。完全個室なし。貸切は要相談。</dd></div><div><dt>喫煙</dt><dd>全席禁煙</dd></div><div><dt>駐車場</dt><dd>専用駐車場なし</dd></div><div><dt>支払い</dt><dd>クレジットカード、交通系電子マネー、iD、QUICPay、PayPay、d払い、楽天ペイ</dd></div><div><dt>ディナーのお通し</dt><dd>600円（税込）</dd></div>

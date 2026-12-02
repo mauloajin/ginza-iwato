@@ -1,8 +1,9 @@
+import "./google-name.css";
 import "./globals.css";
 
 const siteUrl = "https://ginza-iwato.vercel.app";
 
-export const metadata = {
+const originalMetadata = {
   metadataBase: new URL(siteUrl),
   title: "日本料理 銀座岩戸｜海鮮定食ランチ&和食居酒屋ディナー",
   description: "銀座一丁目の日本料理 銀座岩戸。昼は元祖マグロ胡麻だれ重などの海鮮定食、夜は魚料理と日本酒を楽しむ和食居酒屋。住所、営業時間、予約、アクセスをご案内します。",
@@ -23,3 +24,5 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return <html lang="ja"><body>{children}</body></html>;
 }
+
+export const metadata = {...originalMetadata, title:"日本料理 銀座岩戸", openGraph:{...originalMetadata.openGraph,title:"日本料理 銀座岩戸"},twitter:{...originalMetadata.twitter,title:"日本料理 銀座岩戸"}};
